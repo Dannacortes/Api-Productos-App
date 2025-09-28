@@ -37,4 +37,7 @@ Utiliza **Provider** para la gestión de estado y organiza la arquitectura en pa
 ├── services/ # ApiService (CRUD con DummyJSON)
 └── main.dart # Punto de entrada de la app
 
+## 🎬Video de funconamiento de la app
+https://drive.google.com/file/d/17vmNNEinl2ZLT3iTLUXfIzOZWSMgGQGc/view?usp=sharing
+
 
