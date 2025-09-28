@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:app_mobil/providers/products_providers.dart';
 import 'package:app_mobil/presentation/screens/product_form_screem.dart';
-import 'package:app_mobil/components/searchBar.dart';
 
 class ProductListScreen extends StatefulWidget {
   const ProductListScreen({super.key});
@@ -29,7 +28,14 @@ class _ProductListScreenState extends State<ProductListScreen> {
         children: [
           Padding(
             padding: const EdgeInsets.all(8.0),
-            child: SearchBar(
+            child: TextField(
+              decoration: InputDecoration(
+                hintText: "Buscar producto...",
+                prefixIcon: const Icon(Icons.search),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
               onChanged: (value) {
                 setState(() {
                   _query = value;
@@ -61,6 +67,35 @@ class _ProductListScreenState extends State<ProductListScreen> {
                           product['price'] != null
                               ? "\$${product['price']}"
                               : "Sin precio",
+                        ),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            IconButton(
+                              icon: const Icon(Icons.edit, color: Colors.blue),
+                              onPressed: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) =>
+                                        ProductFormScreen(product: product),
+                                  ),
+                                );
+                              },
+                            ),
+
+                            IconButton(
+                              icon: const Icon(Icons.delete, color: Colors.red),
+                              onPressed: () {
+                                provider.deleteProduct(product['id']);
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text("Producto eliminado"),
+                                  ),
+                                );
+                              },
+                            ),
+                          ],
                         ),
                       );
                     },
